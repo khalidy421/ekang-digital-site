@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EKANG Digital, agence marketing, digital et call center</title>
-<meta name="claude:search" content="Site vitrine immersif d'EKANG Digital, agence de marketing, communication, solutions numériques et call center. Un nuage de points animé change de forme au défilement, les services se parcourent par famille et un formulaire prépare une demande de devis.">
+<meta name="claude:search" content="Site vitrine immersif d'EKANG Digital, agence de marketing, communication, solutions numériques et call center. La caméra traverse une scène en 3D au défilement, les services se parcourent par famille et un formulaire prépare une demande de devis.">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#1e2a45;--deep:#141d33;--copper:#b87333;--amber:#e3a766;--cream:#faf6ee;--ink:#1e2a45}
@@ -70,7 +70,6 @@ header .btn{padding:8px 18px;font-size:.92rem}
 
 <style>
 #stage{position:relative}
-#field{position:sticky;top:0;width:100%;height:100vh;height:100svh;display:block;margin-bottom:-100svh;z-index:0}
 .scene{position:relative;z-index:1;min-height:100svh;display:flex;align-items:center;pointer-events:none}
 .scene>.wrap>div{pointer-events:auto;max-width:540px}
 #top>.wrap>div{max-width:660px}.scene h1{font-size:clamp(2.6rem,5.8vw,4.6rem);margin-bottom:22px}
@@ -81,23 +80,23 @@ header .btn{padding:8px 18px;font-size:.92rem}
 .scene h2 b{display:block;font-size:1rem;color:var(--amber);letter-spacing:0;margin-bottom:10px}
 @media(max-width:860px){.scene{align-items:flex-end;padding-bottom:7vh}.scene>.wrap>div{background:linear-gradient(transparent,rgba(20,29,51,.88) 20%);padding-top:30px}}
 </style>
+<canvas id="world" aria-hidden="true"></canvas>
 <div id="stage">
- <canvas id="field" aria-hidden="true"></canvas>
- <section class="scene" id="top" data-shape="0"><div class="wrap"><div>
+ <section class="scene" id="top" data-s="0"><div class="wrap"><div>
   <h1>Votre croissance, notre mission.</h1>
   <p>Marketing, communication, solutions digitales et call center pour les PME, indépendants et entrepreneurs de Belgique, de France et d'Afrique francophone.</p>
   <div class="actions"><a class="btn" href="#devis">Demander un devis</a><a class="btn ghost" href="#parcours">Voir comment nous travaillons</a></div>
   <p class="tag"><span lang="en">Your growth. Our mission.</span> <button type="button" id="replay">Revoir la vidéo</button></p>
  </div></div></section>
- <section class="scene" id="parcours" data-shape="1"><div class="wrap"><div>
+ <section class="scene" id="parcours" data-s="1"><div class="wrap"><div>
   <h2><b>Étape 1 : attirer</b>Faire entrer les bonnes personnes</h2>
   <p>Contenus, réseaux sociaux, site web, référencement local et campagnes : nous dirigeons l'attention vers votre offre, puis vers un formulaire ou un appel.</p>
  </div></div></section>
- <section class="scene" data-shape="2"><div class="wrap"><div>
+ <section class="scene" data-s="2"><div class="wrap"><div>
   <h2><b>Étape 2 : échanger</b>Répondre, rappeler, relancer</h2>
   <p>Une demande sans réponse est une vente perdue. Notre call center décroche, qualifie le besoin et fixe le rendez-vous avec la bonne personne chez vous.</p>
  </div></div></section>
- <section class="scene" data-shape="3"><div class="wrap"><div>
+ <section class="scene" data-s="3"><div class="wrap"><div>
   <h2><b>Étape 3 : convertir</b>Transformer le contact en client</h2>
   <p>Devis précis, scripts de vente, suivi des relances et tableau de bord : vous savez combien de prospects arrivent, répondent et signent.</p>
  </div></div></section>
@@ -124,9 +123,10 @@ header .btn{padding:8px 18px;font-size:.92rem}
  <div class="wrap">
   <h2>Nos services</h2>
   <p>Choisissez un domaine. Nous cadrons chaque mission avec un prix, un délai et des livrables avant de commencer.</p>
+  <div class="win" data-s="4" aria-hidden="true"></div>
   <div class="svc">
    <div class="tabs" role="tablist" aria-label="Familles de services"></div>
-   <div id="panel" role="tabpanel" aria-live="polite"></div>
+   <div id="panel" class="tilt" role="tabpanel" aria-live="polite"></div>
   </div>
  </div>
 </section>
@@ -150,6 +150,7 @@ header .btn{padding:8px 18px;font-size:.92rem}
  <div class="wrap">
   <h2>Call center : une vraie voix au bout du fil</h2>
   <p>Vos clients appellent pendant que vous travaillez. Nous prenons le relais à distance, avec un script validé par vous et un compte rendu de chaque échange.</p>
+  <div class="win" data-s="5" aria-hidden="true"></div>
   <div class="cc">
    <div class="calls">
     <details open><summary>Réception d'appels</summary><p>Accueil au nom de votre entreprise, réponses aux questions courantes, transfert ou message transmis à votre équipe.</p></details>
@@ -179,6 +180,7 @@ header .btn{padding:8px 18px;font-size:.92rem}
 </style>
 <section class="light" id="apropos">
  <div class="wrap">
+  <div class="win" data-s="6" aria-hidden="true"></div>
   <div class="about">
    <div>
     <h2>Une agence 100 % digitale</h2>
@@ -191,9 +193,9 @@ header .btn{padding:8px 18px;font-size:.92rem}
    </ul>
   </div>
   <div class="more">
-   <div><h3>Réalisations</h3><p>Notre portfolio se construit. Nous publierons uniquement des projets réels, avec l'accord des clients.</p><p><a href="#devis" data-need="Projet pilote">Proposer un projet pilote</a></p></div>
-   <div><h3>Webinaire, avril 2027</h3><p>Deux heures gratuites sur l'IA pour réduire les tâches répétitives, pour PME et entrepreneurs. Date et plateforme à confirmer.</p><p><a href="#devis" data-need="Webinaire avril 2027">Signaler mon intérêt</a></p></div>
-   <div><h3>Academy</h3><p>Formations, ateliers et ressources en ligne ouvriront progressivement, une fois les programmes prêts.</p></div>
+   <div class="tilt"><h3>Réalisations</h3><p>Notre portfolio se construit. Nous publierons uniquement des projets réels, avec l'accord des clients.</p><p><a href="#devis" data-need="Projet pilote">Proposer un projet pilote</a></p></div>
+   <div class="tilt"><h3>Webinaire, avril 2027</h3><p>Deux heures gratuites sur l'IA pour réduire les tâches répétitives, pour PME et entrepreneurs. Date et plateforme à confirmer.</p><p><a href="#devis" data-need="Webinaire avril 2027">Signaler mon intérêt</a></p></div>
+   <div class="tilt"><h3>Academy</h3><p>Formations, ateliers et ressources en ligne ouvriront progressivement, une fois les programmes prêts.</p></div>
   </div>
  </div>
 </section>
@@ -214,6 +216,8 @@ input,select,textarea{font:400 1rem Figtree,sans-serif;padding:11px 12px;border:
 @media(max-width:560px){form{grid-template-columns:1fr;padding:20px}label{grid-column:1/-1}}
 </style>
 <section id="devis">
+ <div class="wrap"><div class="win" data-s="7" aria-hidden="true"></div>
+  </div>
  <div class="wrap form-grid">
   <div>
    <h2>Parlons de votre projet</h2>
@@ -260,6 +264,7 @@ footer details p{color:#b9bfce;padding:6px 0}
  </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // À RENSEIGNER avant la mise en ligne
 const CONFIG={email:"",whatsapp:"",endpoint:""}; // whatsapp : chiffres seuls avec indicatif ; endpoint : URL qui reçoit le formulaire (ex. Formspree)
@@ -281,8 +286,8 @@ const tabs=document.querySelector('.tabs'),panel=document.getElementById('panel'
 function show(i){
   const [n,,d,l,w]=SERVICES[i];
   [...tabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});
-  const img={0:'4-call-center',1:'5-croissance',2:'1-visibilite',3:'2-marque-et-contenu',4:'2-marque-et-contenu',5:'3-site-web',6:'1-visibilite',7:'5-croissance'}[i];
-  panel.innerHTML=`${img?`<img class="shot" src="image-${img}.jpg" alt="">`:''}<h3>${n}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="when">${w}</p><a class="btn" href="#devis">Demander un devis</a>`;
+  dispatchEvent(new CustomEvent('svc',{detail:{0:3,1:4,2:0,3:1,4:1,5:2,6:0,7:4}[i]??null}));
+  panel.innerHTML=`<h3>${n}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="when">${w}</p><a class="btn" href="#devis">Demander un devis</a>`;
   panel.querySelector('a').onclick=()=>need.value=n;
 }
 SERVICES.forEach(([n,t],i)=>{
@@ -327,53 +332,9 @@ form.onsubmit=async e=>{
   if(CONFIG.whatsapp){const a=document.createElement('a');a.href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;a.target='_blank';a.rel='noopener';a.textContent=' Ouvrir dans WhatsApp';result.append(a)}
 };
 
-// Nuage de points : réseau → entonnoir → onde d'appel → logo E
-const cv=document.getElementById('field'),cx=cv.getContext('2d');
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const N=innerWidth<700?260:520;
-const rnd=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
-const E=[[-.8,-1,1.6,.36],[-.8,-1,.42,2],[-.8,-.18,.95,.36],[-.8,.64,1.6,.36],[.3,-.18,.28,.36],[.7,-.14,.18,.28],[1,-.08,.1,.16]];
-const area=E.reduce((s,r)=>s+r[2]*r[3],0);
-function inE(i){let t=rnd(i+9)*area,r=E[0];for(r of E){t-=r[2]*r[3];if(t<=0)break}return[r[0]+rnd(i+21)*r[2],r[1]+rnd(i+33)*r[3]]}
-const P=Array.from({length:N},(_,i)=>{
-  const a=rnd(i),b=rnd(i+5000),c=rnd(i+9000);
-  const y=b*2-1,w=y<.25?1.15-(y+1)*.78:.17;
-  const x=a*2.4-1.2,env=Math.cos(x*1.25);
-  const s=[[(a-.5)*3,(b-.5)*2.6],[(c-.5)*2*w,y],[x,Math.sin(x*7+(i%3)*2.1)*.55*env+(c-.5)*.07],inE(i)];
-  return{s,x:s[0][0],y:s[0][1],hot:i%9===0,r:1+c*1.8,p:a*6.28};
-});
-let W,H,shape=0,mx=-999,my=-999,visible=true,raf=0;
-const scenes=[...document.querySelectorAll('.scene')];
-function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);wake()}
-function scroll(){let best=1e9;scenes.forEach(s=>{const r=s.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-innerHeight/2);if(d<best){best=d;shape=+s.dataset.shape}});wake()}
-function draw(t){
-  raf=0;cx.clearRect(0,0,W,H);
-  const wide=W>860,ox=wide?W*(shape?.72:.78):W/2,oy=wide?H/2:H*.33,k=Math.min(wide?W*.22:W*.38,H*(wide?.36:.25));
-  const spread=1;
-  for(const p of P){
-    let tx=ox+p.s[shape][0]*k*spread,ty=oy+p.s[shape][1]*k*spread;
-    if(!still){tx+=Math.cos(t/1600+p.p)*4;ty+=Math.sin(t/1900+p.p)*4;if(shape===2)ty+=Math.sin(t/380+p.s[2][0]*9)*9}
-    const dx=tx-mx,dy=ty-my,d=Math.hypot(dx,dy);
-    if(d<110){tx+=dx/(d||1)*(110-d)*.5;ty+=dy/(d||1)*(110-d)*.5}
-    if(p.X===undefined||still){p.X=tx;p.Y=ty}else{p.X+=(tx-p.X)*.065;p.Y+=(ty-p.Y)*.065}
-  }
-  cx.lineWidth=.6;cx.strokeStyle='rgba(190,198,220,.16)';cx.beginPath();
-  const reach=shape===0?70:24;
-  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=P[i],b=P[j],dx=a.X-b.X,dy=a.Y-b.Y;if(dx*dx+dy*dy<reach*reach){cx.moveTo(a.X,a.Y);cx.lineTo(b.X,b.Y)}}
-  cx.stroke();
-  for(const p of P){cx.fillStyle=p.hot||shape===3&&p.s[3][0]>.25?'#d98f45':'#c6cde0';cx.beginPath();cx.arc(p.X,p.Y,p.r,0,7);cx.fill()}
-  if(!still&&visible&&!document.hidden)raf=requestAnimationFrame(draw);
-}
-function wake(){if(!raf&&W)raf=requestAnimationFrame(draw)}
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;wake()}).observe(document.getElementById('stage'));
-addEventListener('scroll',scroll,{passive:true});addEventListener('resize',size);
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
-document.addEventListener('visibilitychange',wake);
-size();scroll();
-
 // Intro vidéo puis plongée dans le site
 const intro=document.getElementById('intro'),film=document.getElementById('film'),play=document.getElementById('play'),sound=document.getElementById('sound');
-let timer,last;
+let timer,last;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const others=[...document.body.children].filter(el=>el!==intro&&el.tagName!=='SCRIPT');
 function lock(on){document.body.classList.toggle('locked',on);others.forEach(el=>el.inert=on)}
 function start(){clearTimeout(timer);intro.hidden=false;intro.classList.remove('dive');lock(true);scrollTo({top:0,behavior:'instant'});film.currentTime=0;play.hidden=!still;if(!still)film.play().catch(()=>play.hidden=false)}
@@ -381,8 +342,7 @@ function dive(){
   if(intro.classList.contains('dive')||intro.hidden)return;
   intro.classList.add('dive');lock(false);film.pause();
   // le réseau de points s'ouvre depuis le centre
-  if(!still)for(const p of P){p.X=W/2;p.Y=H/2}
-  wake();timer=setTimeout(()=>intro.hidden=true,still?0:1200);
+  dispatchEvent(new Event('scroll'));timer=setTimeout(()=>intro.hidden=true,still?0:1200);
 }
 film.onended=dive;film.onclick=dive;film.onerror=dive;
 film.onplay=()=>play.hidden=true;
@@ -396,6 +356,158 @@ intro.addEventListener('touchstart',e=>last=e.touches[0].clientY,{passive:true})
 intro.addEventListener('touchend',e=>{if(last-e.changedTouches[0].clientY>50)dive()},{passive:true});
 addEventListener('keydown',e=>{if(e.key==='Escape')dive()});
 if(location.hash&&location.hash!=='#top')intro.hidden=true;else start();
+</script>
+
+<style>
+/* Mode 3D : sections transparentes, contenus sur verre */
+html{background:#141d33}
+body{background:transparent}
+body.no3d{background:#141d33}
+#world{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.win{height:64vh;min-height:340px}
+.no3d .win{display:none}
+.light,#callcenter,#devis{background:transparent;color:#faf6ee;padding:60px 0}
+#services{clip-path:none;margin-top:0}
+footer{background:rgba(15,23,41,.92)}
+.tabs,#panel,.calls,.cc>div:last-child,.about>div,.values,.more>div,.form-grid>div{background:rgba(24,34,60,.82);border:1px solid rgba(227,167,102,.25);border-radius:20px;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);backdrop-filter:blur(8px)}
+.tabs button{color:#faf6ee;border-color:rgba(250,246,238,.12)}
+.tabs button[aria-selected=true]{background:#b87333;color:#fff}
+.tabs em{background:#faf6ee;color:#1e2a45}
+#panel{border-top:5px solid #b87333}
+.when,.more a{color:#e3a766}
+.values li{border-color:rgba(250,246,238,.15)}
+.more{border:0;padding-top:0;gap:22px;margin-top:40px}
+.tilt{transition:transform .15s ease-out;transform-style:preserve-3d}
+.about,.cc{gap:28px}
+.btn{box-shadow:0 6px 0 #7a4a1f;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #7a4a1f}
+.btn.ghost{box-shadow:inset 0 0 0 1.5px currentColor}
+.scene h1,.scene h2{text-shadow:0 2px 0 #b87333,0 10px 30px rgba(0,0,0,.6)}
+.scene h2 b{text-shadow:none}
+@media(max-width:820px){.tabs{flex-direction:row;padding:12px}.win{height:50vh;min-height:280px}}
+</style>
+<script>
+if(window.THREE){
+// Monde 3D : une station par section, la caméra vole de l'une à l'autre
+(()=>{
+const cv=document.getElementById('world');
+let ren;
+try{ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.remove();document.body.classList.add('no3d');return}
+ren.setPixelRatio(Math.min(devicePixelRatio||1,1.75));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x141d33,20,48);
+const cam=new THREE.PerspectiveCamera(45,1,.1,200);
+scene.add(new THREE.HemisphereLight(0xfaf6ee,0x1e2a45,.7));
+const sun=new THREE.DirectionalLight(0xffffff,.45);sun.position.set(5,8,10);scene.add(sun);
+const glow=new THREE.PointLight(0xe3a766,.35,30);scene.add(glow);
+const C=0xb87333,A=0xe3a766,N=0x2c3d63,K=0xfaf6ee,G=0x8d97b5;
+const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.42,metalness:.25},o));
+const mesh=(g,c,x=0,y=0,z=0,o)=>{const m=new THREE.Mesh(g,mat(c,o));m.position.set(x,y,z);return m};
+const box=(w,h,d,c,x,y,z)=>mesh(new THREE.BoxGeometry(w,h,d),c,x,y,z);
+const ball=(r,c,x,y,z)=>mesh(new THREE.SphereGeometry(r,24,18),c,x,y,z);
+const torus=(r,t,c,arc)=>mesh(new THREE.TorusGeometry(r,t,14,90,arc),c);
+const cloud=(n,f,color,size)=>{const a=new Float32Array(n*3);for(let i=0;i<n;i++)a.set(f(i),i*3);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));return new THREE.Points(g,new THREE.PointsMaterial({color,size,transparent:true,opacity:.85}))};
+const rnd=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+const sphereP=(r)=>(i,n)=>{const y=1-2*((i+.5)/600),q=Math.sqrt(1-y*y),p=i*2.39996;return[Math.cos(p)*q*r,y*r,Math.sin(p)*q*r]};
+
+function logo(){const g=new THREE.Group(),s=new THREE.Shape();
+  [[-1.5,1.8],[1.5,1.8],[1.5,1.1],[-.6,1.1],[-.6,.35],[.3,.35],[.3,-.35],[-.6,-.35],[-.6,-1.1],[1.5,-1.1],[1.5,-1.8],[-1.5,-1.8]].forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));
+  const e=mesh(new THREE.ExtrudeGeometry(s,{depth:.8,bevelThickness:.1,bevelSize:.07,bevelSegments:3}),K,0,0,-.4);g.add(e);
+  [[.75,.55],[1.55,.4],[2.15,.26],[2.6,.16]].forEach(([x,w])=>g.add(box(w,w<.5?w:.7,w<.5?w:.8,C,x,0,0)));return g}
+
+const ST=[];
+function station(build){const g=new THREE.Group();g.userData.tick=build(g)||(()=>{});scene.add(g);ST.push(g)}
+
+// 0 accueil : le E dans son réseau
+station(g=>{const l=logo(),net=cloud(600,sphereP(4.3),0xc6cde0,.07),r1=torus(3.7,.035,C),r2=torus(4,.02,A);g.add(l,net,r1,r2);
+  return t=>{l.rotation.y=Math.sin(t*.5)*.55;net.rotation.y=t*.08;r1.rotation.set(1.3,t*.3,0);r2.rotation.set(.5,-t*.2,t*.1)}});
+// 1 attirer : entonnoir
+station(g=>{const rings=[3.4,2.7,2,1.35,.8].map((r,i)=>{const m=torus(r,.09,i>2?C:G);m.rotation.x=Math.PI/2;m.position.y=2.6-i*1.15;g.add(m);return m});
+  const balls=Array.from({length:70},(_,i)=>{const m=ball(.1+rnd(i)*.08,i%4?K:A);g.add(m);return m});
+  return t=>{balls.forEach((m,i)=>{const u=(t*.16+rnd(i+7))%1,r=(3.6-u*3.1)*(.3+rnd(i+3)*.65),a=i*2.4+t*(.6+u*2);m.position.set(Math.cos(a)*r,4-u*7.6,Math.sin(a)*r)});rings.forEach((m,i)=>m.scale.setScalar(1+Math.sin(t*2-i*.7)*.03))}});
+// casque + ondes (échanger et call center)
+function headset(g){const h=new THREE.Group();h.add(torus(2.3,.2,C,Math.PI));
+  [-1,1].forEach(s=>{const c=mesh(new THREE.CylinderGeometry(.95,.95,.75,40),N,s*2.3,-.35,0);c.rotation.z=Math.PI/2;const p=torus(.72,.22,A);p.rotation.y=Math.PI/2;p.position.set(s*1.88,-.35,0);const d=mesh(new THREE.CylinderGeometry(.5,.5,.12,32),C,s*2.72,-.35,0);d.rotation.z=Math.PI/2;h.add(c,p,d)});
+  const path=new THREE.CatmullRomCurve3([[-2.4,-.9,.2],[-2.3,-2.1,.9],[-1.2,-2.5,1.6],[-.4,-2.4,1.8]].map(v=>new THREE.Vector3(...v)));
+  h.add(mesh(new THREE.TubeGeometry(path,40,.1,10),G),box(.75,.42,.42,A,-.2,-2.4,1.8));g.add(h);
+  const bars=Array.from({length:25},(_,i)=>{const m=box(.14,1,.14,i%3?C:A,(i-12)*.3,-3.8,0);g.add(m);return m});
+  const waves=[0,1,2].map(()=>{const m=torus(3,.03,A);m.material.transparent=true;g.add(m);return m});
+  return t=>{h.rotation.y=Math.sin(t*.6)*.6;bars.forEach((m,i)=>m.scale.y=.15+Math.abs(Math.sin(t*5+i*.9))*Math.sin((i+1)/26*Math.PI));
+    waves.forEach((m,i)=>{const u=(t*.35+i/3)%1;m.scale.setScalar(.7+u*.8);m.material.opacity=(1-u)*.55;m.position.z=-1})}}
+station(headset);
+// 3 convertir : croissance
+function growth(g){const w=new THREE.Group();const bars=[1.2,2,2.8,3.9,5.3].map((h,i)=>{const m=box(.8,1,.8,i==4?C:i%2?G:K,(i-2)*1.25,0,0);m.userData.h=h;w.add(m);return m});
+  w.add(box(7,.2,2,N,0,-3,0));
+  const c=new THREE.CatmullRomCurve3([[-2.8,-.9,.9],[-1.2,0,.9],[0,.3,.9],[1.3,1.6,.9],[2.8,3.4,.9]].map(v=>new THREE.Vector3(...v)));
+  w.add(mesh(new THREE.TubeGeometry(c,60,.09,10),A));const tip=ball(.3,A,2.8,3.4,.9);w.add(tip);g.add(w);
+  return t=>{w.rotation.y=-.35+Math.sin(t*.5)*.3;bars.forEach((m,i)=>{const h=m.userData.h*(.93+Math.sin(t*1.5+i)*.07);m.scale.y=h;m.position.y=-2.9+h/2});tip.scale.setScalar(1+Math.sin(t*4)*.2)}}
+station(growth);
+// 4 services : carrousel des 5 visuels
+let goal=-3/5*Math.PI*2,turn=goal;
+station(g=>{const ring=new THREE.Group(),L=new THREE.TextureLoader(),n=['1-visibilite','2-marque-et-contenu','3-site-web','4-call-center','5-croissance'];
+  n.forEach((f,i)=>{const a=i/5*Math.PI*2,p=new THREE.Group(),tx=L.load(`image-${f}.jpg`,()=>draw());tx.anisotropy=ren.capabilities.getMaxAnisotropy();
+    const face=new THREE.Mesh(new THREE.PlaneGeometry(6,3.375),new THREE.MeshBasicMaterial({map:tx}));face.position.z=.08;
+    p.add(face,box(6.2,3.575,.12,C,0,0,0));p.position.set(Math.sin(a)*5.2,0,Math.cos(a)*5.2);p.rotation.y=a;ring.add(p)});
+  ring.position.z=-4;g.add(ring,cloud(300,i=>[(rnd(i)-.5)*16,-2.6,(rnd(i+9)-.5)*12-4],0xe3a766,.06));
+  return t=>{turn+=(goal-turn)*(still?1:.07);ring.rotation.y=turn+(still?0:Math.sin(t*.4)*.06)}});
+addEventListener('svc',e=>{const i=e.detail;if(i===null)return;let a=-i/5*Math.PI*2;while(a-goal>Math.PI)a-=Math.PI*2;while(a-goal<-Math.PI)a+=Math.PI*2;goal=a;wake()});
+// 5 call center
+station(headset);
+// 6 à propos : le globe et les trois zones
+station(g=>{const w=new THREE.Group();w.add(mesh(new THREE.SphereGeometry(2.9,48,32),N),cloud(600,sphereP(2.98),0x8d97b5,.05));
+  const at=(la,lo,r)=>{const a=la*Math.PI/180,b=lo*Math.PI/180;return new THREE.Vector3(Math.cos(a)*Math.sin(b)*r,Math.sin(a)*r,Math.cos(a)*Math.cos(b)*r)};
+  const pts=[[50.8,4.4],[46.6,2.4],[3.9,11.5],[14.7,-17.4],[-4.3,15.3]].map(([a,b])=>at(a,b,3.02));
+  pts.forEach(p=>{const m=ball(.13,A);m.position.copy(p);w.add(m)});
+  [[0,2],[1,3],[2,4],[0,4]].forEach(([i,j])=>{const m=pts[i].clone().add(pts[j]).setLength(4.1);w.add(mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(pts[i],m,pts[j]),40,.025,6),C))});
+  const r=torus(4.2,.025,A);r.rotation.x=1.7;g.add(w,r);
+  return t=>{w.rotation.set(.25,-.1+Math.sin(t*.35)*.7,0);r.rotation.z=t*.2}});
+// 7 devis : enveloppe en orbite
+station(g=>{const e=new THREE.Group();e.add(box(4.6,3,.3,K,0,0,0));
+  const flap=new THREE.Shape();flap.moveTo(-2.3,1.5);flap.lineTo(2.3,1.5);flap.lineTo(0,-.25);
+  e.add(mesh(new THREE.ExtrudeGeometry(flap,{depth:.08,bevelEnabled:false}),A,0,0,.16),ball(.34,C,0,-.1,.3));
+  const orb=Array.from({length:9},(_,i)=>{const m=mesh(new THREE.ConeGeometry(.22,.6,4),i%2?C:G);g.add(m);return m});g.add(e);
+  return t=>{e.rotation.set(Math.sin(t*.7)*.15,Math.sin(t*.5)*.5,0);e.position.y=Math.sin(t)*.25;orb.forEach((m,i)=>{const a=t*.5+i*.7;m.position.set(Math.cos(a)*4,Math.sin(a*2)*.8,Math.sin(a)*2.5);m.rotation.set(Math.PI/2,0,-a)})}});
+
+const GAP=40,dust=cloud(1400,i=>[(rnd(i)-.5)*46,(rnd(i+2000)-.5)*30,16-rnd(i+4000)*(ST.length*GAP+20)],0xc6cde0,.07);scene.add(dust);
+const anchors=[...document.querySelectorAll('[data-s]')];
+let W=0,H=0,S=0,cur=0,raf=0,mx=0,my=0,dy=0;
+function read(){ // station visée selon le défilement
+  const mid=innerHeight/2,c=anchors.map(a=>{const r=a.getBoundingClientRect();return r.top+r.height/2-mid});
+  let i=0;while(i<c.length-1&&c[i+1]<0)i++;
+  if(c[0]>0)S=0;else if(i>=c.length-1)S=c.length-1;else{let u=-c[i]/(c[i+1]-c[i]);u=Math.min(1,Math.max(0,(u-.2)/.6));S=i+u*u*(3-2*u)}
+  const n=Math.round(S);dy=c[n]/innerHeight;wake()}
+function size(){W=innerWidth;H=innerHeight;ren.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();read()}
+function draw(t=performance.now()){
+  if(!W)return;
+  cur=still?S:cur+(S-cur)*.09;
+  const s=still?0:t/1000,wide=W>860,vh=2*15*Math.tan(Math.PI/8),vw=vh*cam.aspect;
+  const travel=Math.sin((cur%1)*Math.PI);
+  cam.position.set(mx*1.4*(still?0:1),-my*1*(still?0:1),15-cur*GAP);cam.lookAt(0,0,-cur*GAP);
+  cam.fov=45+travel*16;cam.updateProjectionMatrix();glow.position.set(mx*6,-my*5,6-cur*GAP);
+  ST.forEach((g,i)=>{g.visible=Math.abs(i-cur)<1.2;if(!g.visible)return;
+    const side=i<4,near=Math.max(0,1-Math.abs(i-cur)*2);
+    let x=0,y=0,k=Math.min(1,vw/11);
+    if(side){if(wide){x=vw*.23;k=Math.min(1,vw*.5/9.5)}else{y=vh*.2;k=Math.min(.75,vw/9.5)}}
+    else y-=dy*vh*near; // suit sa fenêtre dans la page
+    g.position.set(x,y,-i*GAP);g.scale.setScalar(k);g.userData.tick(s+i)});
+  ren.render(scene,cam);
+}
+function loop(t){raf=0;draw(t);if(!document.hidden&&(!still))raf=requestAnimationFrame(loop)}
+function wake(){if(!raf)raf=requestAnimationFrame(loop)}
+addEventListener('scroll',read,{passive:true});addEventListener('resize',size);
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+document.addEventListener('visibilitychange',wake);
+new ResizeObserver(read).observe(document.body);
+size();cur=S;
+})();
+
+// Relief des cartes sous la souris
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)
+document.querySelectorAll('.tilt').forEach(el=>{
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(1000px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`});
+  el.addEventListener('pointerleave',()=>el.style.transform='')});
+
+}else{document.body.classList.add('no3d')}
 </script>
 </body>
 </html>
