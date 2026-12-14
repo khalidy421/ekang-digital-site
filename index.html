@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EKANG Digital, agence marketing, digital et call center</title>
+<meta name="claude:search" content="Site vitrine immersif d'EKANG Digital, agence de marketing, communication, solutions numériques et call center. Un nuage de points animé change de forme au défilement, les services se parcourent par famille et un formulaire prépare une demande de devis.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1e2a45;--deep:#141d33;--copper:#b87333;--amber:#e3a766;--cream:#faf6ee;--ink:#1e2a45}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:400 17px/1.65 Figtree,system-ui,sans-serif;background:var(--deep);color:var(--cream);overflow-x:hidden}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2rem,4.6vw,3.4rem);margin-bottom:18px}
+p{max-width:62ch}
+a{color:inherit}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.btn{display:inline-block;background:var(--copper);color:#fff;border:0;border-radius:999px;padding:13px 26px;font:700 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#9f612a}
+.btn.ghost{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:50;background:#141d33;transform-origin:50% 27%;transition:transform 1.15s cubic-bezier(.7,0,.84,0),opacity .45s ease-in .7s}
+#intro video{width:100%;height:100%;object-fit:contain;display:block;cursor:pointer}
+@media(min-aspect-ratio:16/10) and (max-aspect-ratio:19/10){#intro video{object-fit:cover}}
+#intro.dive{transform:scale(7);opacity:0;pointer-events:none}
+.introbar{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 12px}
+.introbar button{font:700 .92rem Figtree,sans-serif;border-radius:99px;padding:10px 20px;cursor:pointer;border:1.5px solid #e3a766;background:rgba(20,29,51,.85);color:#faf6ee}
+.introbar #enter{background:#b87333;border-color:#b87333}
+#progress{position:absolute;left:0;top:0;height:4px;width:0;background:#b87333}
+body.locked{overflow:hidden}
+</style>
+<div id="intro" role="dialog" aria-modal="true" aria-label="Vidéo de présentation d'EKANG Digital">
+ <video id="film" src="intro.mp4" poster="poster.jpg" muted playsinline preload="auto"></video>
+ <div id="progress"></div>
+ <div class="introbar"><button type="button" id="play" hidden>Lancer la vidéo</button><button type="button" id="sound" aria-pressed="false">Activer le son</button><button type="button" id="enter">Entrer sur le site</button></div>
+</div>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:20;background:rgba(20,29,51,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(227,167,102,.18)}
+header .wrap{display:flex;align-items:center;gap:26px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 1.15rem/1 Sora,sans-serif;margin-right:auto}
+.logo small{display:block;color:var(--amber);font-size:.62rem;letter-spacing:.42em;margin-top:3px}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--amber)}
+header .btn{padding:8px 18px;font-size:.92rem}
+#burger{display:none;background:none;border:1px solid rgba(250,246,238,.4);color:inherit;border-radius:8px;padding:6px 12px;font:500 .9rem Figtree,sans-serif}
+@media(max-width:860px){header .btn{display:none}#burger{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--deep);padding:18px 20px;flex-direction:column}nav.open{display:flex}}
+</style>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="EKANG Digital, accueil">
+   <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#1e2a45" stroke="#b87333" stroke-width="1"/><path d="M10 9h18v4H15v5h5v4h-5v5h13v4H10z" fill="#fff"/><path d="M20 18h7v4h-7zM28.5 18h3v4h-3zM33 19h2v2h-2z" fill="#b87333"/></svg>
+   <span>EKANG<small>DIGITAL</small></span>
+  </a>
+  <nav id="nav" aria-label="Navigation principale">
+   <a href="#parcours">Notre méthode</a><a href="#services">Services</a><a href="#callcenter">Call center</a><a href="#apropos">À propos</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn" href="#devis">Demander un devis</a>
+  <button id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+ </div>
+</header>
+
+<style>
+#stage{position:relative}
+#field{position:sticky;top:0;width:100%;height:100vh;height:100svh;display:block;margin-bottom:-100svh;z-index:0}
+.scene{position:relative;z-index:1;min-height:100svh;display:flex;align-items:center;pointer-events:none}
+.scene>.wrap>div{pointer-events:auto;max-width:540px}
+#top>.wrap>div{max-width:660px}.scene h1{font-size:clamp(2.6rem,5.8vw,4.6rem);margin-bottom:22px}
+.scene p{font-size:1.14rem;color:#dcdfe8}
+.tag{font:700 1.05rem Sora,sans-serif;color:var(--amber);margin-top:34px}
+#replay{margin-left:14px;background:none;border:0;color:#dcdfe8;font:500 .95rem Figtree,sans-serif;text-decoration:underline;cursor:pointer}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.scene h2 b{display:block;font-size:1rem;color:var(--amber);letter-spacing:0;margin-bottom:10px}
+@media(max-width:860px){.scene{align-items:flex-end;padding-bottom:7vh}.scene>.wrap>div{background:linear-gradient(transparent,rgba(20,29,51,.88) 20%);padding-top:30px}}
+</style>
+<div id="stage">
+ <canvas id="field" aria-hidden="true"></canvas>
+ <section class="scene" id="top" data-shape="0"><div class="wrap"><div>
+  <h1>Votre croissance, notre mission.</h1>
+  <p>Marketing, communication, solutions digitales et call center pour les PME, indépendants et entrepreneurs de Belgique, de France et d'Afrique francophone.</p>
+  <div class="actions"><a class="btn" href="#devis">Demander un devis</a><a class="btn ghost" href="#parcours">Voir comment nous travaillons</a></div>
+  <p class="tag"><span lang="en">Your growth. Our mission.</span> <button type="button" id="replay">Revoir la vidéo</button></p>
+ </div></div></section>
+ <section class="scene" id="parcours" data-shape="1"><div class="wrap"><div>
+  <h2><b>Étape 1 : attirer</b>Faire entrer les bonnes personnes</h2>
+  <p>Contenus, réseaux sociaux, site web, référencement local et campagnes : nous dirigeons l'attention vers votre offre, puis vers un formulaire ou un appel.</p>
+ </div></div></section>
+ <section class="scene" data-shape="2"><div class="wrap"><div>
+  <h2><b>Étape 2 : échanger</b>Répondre, rappeler, relancer</h2>
+  <p>Une demande sans réponse est une vente perdue. Notre call center décroche, qualifie le besoin et fixe le rendez-vous avec la bonne personne chez vous.</p>
+ </div></div></section>
+ <section class="scene" data-shape="3"><div class="wrap"><div>
+  <h2><b>Étape 3 : convertir</b>Transformer le contact en client</h2>
+  <p>Devis précis, scripts de vente, suivi des relances et tableau de bord : vous savez combien de prospects arrivent, répondent et signent.</p>
+ </div></div></section>
+</div>
+
+<style>
+.light{background:var(--cream);color:var(--ink);padding:104px 0;position:relative;z-index:2}
+#services{clip-path:polygon(0 56px,100% 0,100% 100%,0 100%);margin-top:-20px}
+.svc{display:grid;grid-template-columns:330px 1fr;gap:44px;margin-top:40px}
+.tabs{display:flex;flex-direction:column}
+.tabs button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:none;border:0;border-bottom:1px solid #e2d5c2;padding:13px 14px;font:500 1.02rem Figtree,sans-serif;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-radius:10px;border-color:transparent}
+.tabs em{font-style:normal;font-size:.76rem;background:var(--copper);color:#fff;border-radius:99px;padding:1px 9px}
+#panel{border-top:5px solid var(--copper);padding-top:28px}
+.shot{width:100%;max-width:620px;border-radius:14px;display:block;margin-bottom:22px;aspect-ratio:16/9;background:#eadfcd}
+#panel h3{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:12px}
+#panel ul{list-style:none;margin:24px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px}
+#panel li{padding-left:20px;position:relative}
+#panel li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;background:var(--copper);border-radius:2px}
+.when{font-weight:700;color:#8d531f;margin-bottom:22px}
+@media(max-width:820px){.svc{grid-template-columns:1fr;gap:20px}.tabs{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:6px}.tabs button{white-space:nowrap;border:1px solid #e2d5c2;border-radius:99px}.tabs button[aria-selected=true]{border-radius:99px}}
+</style>
+<section class="light" id="services">
+ <div class="wrap">
+  <h2>Nos services</h2>
+  <p>Choisissez un domaine. Nous cadrons chaque mission avec un prix, un délai et des livrables avant de commencer.</p>
+  <div class="svc">
+   <div class="tabs" role="tablist" aria-label="Familles de services"></div>
+   <div id="panel" role="tabpanel" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#callcenter{background:var(--navy);padding:104px 0;position:relative;z-index:2}
+.cc{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:40px}
+.calls details{border-bottom:1px solid rgba(250,246,238,.2)}
+.calls summary{cursor:pointer;padding:18px 0;font:500 1.15rem Sora,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.calls summary::after{content:"+";color:var(--amber)}
+.calls details[open] summary::after{content:"−"}
+.calls details p{padding-bottom:18px;color:#cfd4e0}
+.wave{display:flex;align-items:center;gap:5px;height:90px;margin-bottom:26px}
+.wave i{flex:1;background:var(--copper);border-radius:9px;height:20%;animation:w 1.4s ease-in-out infinite alternate}
+.wave:not(.on) i{animation-play-state:paused}
+@keyframes w{to{height:100%}}
+.rule{border-left:4px solid var(--amber);padding-left:18px;margin:22px 0 26px;color:#e6e8ef}
+@media(max-width:820px){.cc{grid-template-columns:1fr;gap:34px}}
+</style>
+<section id="callcenter">
+ <div class="wrap">
+  <h2>Call center : une vraie voix au bout du fil</h2>
+  <p>Vos clients appellent pendant que vous travaillez. Nous prenons le relais à distance, avec un script validé par vous et un compte rendu de chaque échange.</p>
+  <div class="cc">
+   <div class="calls">
+    <details open><summary>Réception d'appels</summary><p>Accueil au nom de votre entreprise, réponses aux questions courantes, transfert ou message transmis à votre équipe.</p></details>
+    <details><summary>Prise de rendez-vous</summary><p>Inscription dans votre agenda, confirmation et rappel avant le rendez-vous pour limiter les oublis.</p></details>
+    <details><summary>Qualification et relance de prospects</summary><p>Rappel des personnes qui ont demandé à l'être : besoin, budget, calendrier et décideur, puis suivi des devis envoyés.</p></details>
+    <details><summary>Suivi client</summary><p>Assistance après la vente, suivi des commandes et des réclamations, avec remontée des cas sensibles.</p></details>
+    <details><summary>Enquêtes de satisfaction</summary><p>Appels courts auprès de vos clients et synthèse de ce qu'il faut corriger en priorité.</p></details>
+   </div>
+   <div>
+    <div class="wave" id="wave" aria-hidden="true"></div>
+    <h3>Des appels attendus, pas subis</h3>
+    <p class="rule">Nous n'appelons pas de particuliers à des fins commerciales sans leur accord préalable, sauf lorsque la loi le permet, par exemple pour un contrat en cours.</p>
+    <a class="btn" href="#devis" data-need="Call center">Demander un devis call center</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.values{list-style:none}
+.values li{font:500 clamp(1.15rem,2.2vw,1.5rem) Sora,sans-serif;padding:14px 0;border-bottom:1px solid #e2d5c2}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:80px;border-top:5px solid var(--navy);padding-top:34px}
+.more h3{font-size:1.25rem;margin-bottom:10px}
+.more a{font-weight:700;color:#8d531f}
+@media(max-width:820px){.about,.more{grid-template-columns:1fr;gap:30px}}
+</style>
+<section class="light" id="apropos">
+ <div class="wrap">
+  <div class="about">
+   <div>
+    <h2>Une agence 100 % digitale</h2>
+    <p>EKANG Digital, premier pôle d'EKANG Groupe, aide les entreprises et les organisations à gagner en visibilité, soigner leur image et attirer des clients.</p>
+    <p style="margin-top:14px">Nous travaillons à distance. Chaque mission suit le même chemin : brief, proposition, validation, production, livraison et suivi.</p>
+    <p style="margin-top:14px">Notre ambition : devenir un partenaire de croissance reconnu en Europe et en Afrique.</p>
+   </div>
+   <ul class="values">
+    <li>Innovation et créativité</li><li>Résultats mesurables</li><li>Offres adaptées aux budgets</li><li>Transparence sur les prix et les délais</li><li>Accompagnement</li><li>Amélioration continue</li>
+   </ul>
+  </div>
+  <div class="more">
+   <div><h3>Réalisations</h3><p>Notre portfolio se construit. Nous publierons uniquement des projets réels, avec l'accord des clients.</p><p><a href="#devis" data-need="Projet pilote">Proposer un projet pilote</a></p></div>
+   <div><h3>Webinaire, avril 2027</h3><p>Deux heures gratuites sur l'IA pour réduire les tâches répétitives, pour PME et entrepreneurs. Date et plateforme à confirmer.</p><p><a href="#devis" data-need="Webinaire avril 2027">Signaler mon intérêt</a></p></div>
+   <div><h3>Academy</h3><p>Formations, ateliers et ressources en ligne ouvriront progressivement, une fois les programmes prêts.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#devis{padding:104px 0;position:relative;z-index:2}
+.form-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+form{background:var(--cream);color:var(--ink);border-radius:22px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:5px;font-weight:700;font-size:.92rem}
+input,select,textarea{font:400 1rem Figtree,sans-serif;padding:11px 12px;border:1.5px solid #cdbfa8;border-radius:9px;background:#fff;color:var(--ink);width:100%}
+.full{grid-column:1/-1}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:18px;height:18px;margin-top:3px;flex:none}
+.hp{position:absolute;left:-9999px}
+#result{grid-column:1/-1;border-top:3px solid var(--copper);padding-top:16px}
+#result textarea{min-height:190px;margin:10px 0}
+@media(max-width:860px){.form-grid{grid-template-columns:1fr;gap:30px}}
+@media(max-width:560px){form{grid-template-columns:1fr;padding:20px}label{grid-column:1/-1}}
+</style>
+<section id="devis">
+ <div class="wrap form-grid">
+  <div>
+   <h2>Parlons de votre projet</h2>
+   <p>Décrivez votre besoin. Le devis précisera la devise, les taxes, les délais, les conditions de paiement et ce qui n'est pas inclus.</p>
+  </div>
+  <form id="quote" name="devis">
+   <label>Nom<input name="nom" required autocomplete="name"></label>
+   <label>Entreprise<input name="entreprise" autocomplete="organization"></label>
+   <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
+   <label>Téléphone ou WhatsApp<input type="tel" name="telephone" autocomplete="tel"></label>
+   <label class="full">Besoin<select name="besoin" id="need" required><option value="">Choisir</option></select></label>
+   <label>Budget indicatif<select name="budget"><option>À définir ensemble</option><option>Moins de 300 €</option><option>300 à 1 000 €</option><option>1 000 à 3 000 €</option><option>Plus de 3 000 €</option></select></label>
+   <label>Délai souhaité<select name="delai"><option>Dès que possible</option><option>Sous 1 mois</option><option>Sous 3 mois</option><option>Plus tard</option></select></label>
+   <label class="full">Vos objectifs<textarea name="objectifs" rows="4" required></textarea></label>
+   <label class="hp" aria-hidden="true">Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label>
+   <label class="full check"><input type="checkbox" name="consentement" required>J'accepte que ces informations servent à répondre à ma demande.</label>
+   <label class="full check"><input type="checkbox" name="rappel">J'accepte d'être rappelé par téléphone au sujet de cette demande.</label>
+   <div class="full"><button class="btn" type="submit" id="send">Préparer ma demande</button></div>
+   <div id="result" hidden role="status"></div>
+  </form>
+ </div>
+</section>
+
+<style>
+footer{background:#0f1729;padding:60px 0 34px;position:relative;z-index:2;font-size:.95rem}
+.foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px}
+footer h3{font-size:1.05rem;margin-bottom:10px}
+footer details summary{cursor:pointer;padding:5px 0}
+footer details p{color:#b9bfce;padding:6px 0}
+.copy{margin-top:36px;color:#98a0b5}
+@media(max-width:760px){.foot{grid-template-columns:1fr}}
+</style>
+<footer id="contact">
+ <div class="wrap">
+  <div class="foot">
+   <div><h3>EKANG Digital</h3><p>Belgique, France et Afrique francophone. Lancement en 2027.</p></div>
+   <div><h3>Contact</h3><p id="coords">Les coordonnées professionnelles seront publiées au lancement.</p></div>
+   <div><h3>Informations légales</h3>
+    <details><summary>Mentions légales</summary><p>À compléter après immatriculation : raison sociale, forme juridique, adresse, numéro d'enregistrement, responsable de publication et hébergeur.</p></details>
+    <details><summary>Confidentialité</summary><p>Projet de politique à valider : les données du formulaire servent à traiter votre demande. La durée de conservation, le responsable du traitement et le contact pour exercer vos droits restent à préciser.</p></details>
+   </div>
+  </div>
+  <p class="copy">© 2026 EKANG Digital, EKANG Groupe</p>
+ </div>
+</footer>
+
+<script>
+// À RENSEIGNER avant la mise en ligne
+const CONFIG={email:"",whatsapp:"",endpoint:""}; // whatsapp : chiffres seuls avec indicatif ; endpoint : URL qui reçoit le formulaire (ex. Formspree)
+
+const SERVICES=[
+["Call center","Nouveau","Réception, rendez-vous, relances et suivi client à distance, avec script et compte rendu.",["Réception d'appels","Prise de rendez-vous","Relance de prospects","Suivi et satisfaction client"],"Sur devis, selon le volume d'appels et les horaires"],
+["Stratégie marketing","","Savoir à qui vendre, avec quel message et par quel canal.",["Diagnostic","Positionnement","Plan marketing","Audit et feuille de route"],"Audit disponible au lancement"],
+["Réseaux sociaux","","Publier avec régularité et répondre à votre communauté.",["Stratégie éditoriale","Calendrier et publications","Modération","Bilan"],"Calendrier au lancement, gestion régulière ensuite"],
+["Contenu audiovisuel","","Des images et des vidéos qui montrent ce que vous faites.",["Scripts","Vidéos courtes et montage","Photos","Voix off"],"Visuels au lancement, le reste selon le projet"],
+["Identité de marque","","Une image cohérente sur tous vos supports.",["Logo","Charte graphique","Kit de marque","Déclinaisons"],"Selon le projet"],
+["Web et digital","","Un point d'entrée clair pour transformer les visites en demandes.",["Sites vitrines","Pages d'atterrissage","Formulaires","Documentation"],"Ouverture progressive"],
+["Publicité et SEO","","Être trouvé, puis mesurer ce que chaque campagne rapporte.",["Campagnes et plan média","Rapports","Optimisation des pages","Profils locaux"],"Ouverture progressive"],
+["Développement commercial","","Organiser la vente, du premier contact à la signature.",["Scripts de vente","CRM","Parcours prospects","Modèles de suivi"],"Accompagnement disponible au lancement"],
+["Communication professionnelle","","Des supports qui vous présentent avec clarté.",["Présentations","Brochures","Dossiers","Supports finalisés"],"Présentations au lancement"],
+["IA et automatisation","","Réduire les tâches répétitives, étape par étape.",["Workflows","Assistants IA","Automatisations simples","Documentation"],"Développement futur pour les solutions avancées"],
+["Formation et conseil","","Vous rendre plus autonome.",["Ateliers","Modules et exercices","Plan d'action","Suivi opérationnel"],"Ouverture progressive"]];
+
+const tabs=document.querySelector('.tabs'),panel=document.getElementById('panel'),need=document.getElementById('need');
+function show(i){
+  const [n,,d,l,w]=SERVICES[i];
+  [...tabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});
+  const img={0:'4-call-center',1:'5-croissance',2:'1-visibilite',3:'2-marque-et-contenu',4:'2-marque-et-contenu',5:'3-site-web',6:'1-visibilite',7:'5-croissance'}[i];
+  panel.innerHTML=`${img?`<img class="shot" src="image-${img}.jpg" alt="">`:''}<h3>${n}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="when">${w}</p><a class="btn" href="#devis">Demander un devis</a>`;
+  panel.querySelector('a').onclick=()=>need.value=n;
+}
+SERVICES.forEach(([n,t],i)=>{
+  const b=document.createElement('button');b.role='tab';b.setAttribute('role','tab');b.innerHTML=`<span>${n}</span>${t?`<em>${t}</em>`:''}`;b.onclick=()=>show(i);tabs.append(b);
+  need.add(new Option(n));
+});
+["Projet pilote","Webinaire avril 2027","Autre"].forEach(n=>need.add(new Option(n)));
+tabs.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const all=[...tabs.children],i=(all.indexOf(document.activeElement)+d+all.length)%all.length;all[i].focus();show(i)};
+show(0);
+document.querySelectorAll('[data-need]').forEach(a=>a.addEventListener('click',()=>need.value=a.dataset.need));
+
+const nav=document.getElementById('nav'),burger=document.getElementById('burger');
+burger.onclick=()=>burger.setAttribute('aria-expanded',nav.classList.toggle('open'));
+nav.onclick=()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded','false')};
+
+const wave=document.getElementById('wave');
+for(let i=0;i<34;i++){const b=document.createElement('i');b.style.animationDelay=-(i*.17%1.4)+'s';b.style.animationDuration=(.8+(i*7%9)/10)+'s';wave.append(b)}
+new IntersectionObserver(([e])=>wave.classList.toggle('on',e.isIntersecting)).observe(wave);
+
+const coords=[];
+if(CONFIG.email)coords.push(`<a href="mailto:${CONFIG.email}">${CONFIG.email}</a>`);
+if(CONFIG.whatsapp)coords.push(`<a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">WhatsApp +${CONFIG.whatsapp}</a>`);
+if(coords.length)document.getElementById('coords').innerHTML=coords.join('<br>');
+
+const form=document.getElementById('quote'),result=document.getElementById('result');
+if(CONFIG.endpoint)document.getElementById('send').textContent='Envoyer ma demande';
+form.onsubmit=async e=>{
+  e.preventDefault();
+  const data=new FormData(form);
+  if(data.get('site_web'))return;
+  const text="Demande de devis EKANG Digital\n\n"+[...data].filter(([k])=>k!=='site_web').map(([k,v])=>`${k} : ${v==='on'?'oui':v}`).join('\n');
+  result.hidden=false;
+  if(CONFIG.endpoint){
+    try{const r=await fetch(CONFIG.endpoint,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!r.ok)throw 0;form.reset();result.textContent='Demande envoyée.';return}
+    catch{result.textContent="L'envoi a échoué. Copiez le texte ci-dessous et transmettez-le nous."}
+  }else result.textContent="Votre demande est prête, mais elle n'est pas encore envoyée. Copiez-la pour la transmettre.";
+  const area=document.createElement('textarea');area.readOnly=true;area.value=text;area.setAttribute('aria-label','Texte de la demande');
+  const copy=document.createElement('button');copy.type='button';copy.className='btn';copy.textContent='Copier la demande';
+  copy.onclick=()=>{area.select();navigator.clipboard.writeText(text).then(()=>copy.textContent='Demande copiée').catch(()=>copy.textContent='Texte sélectionné, faites Ctrl+C')};
+  result.append(area,copy);
+  if(CONFIG.email){const a=document.createElement('a');a.href=`mailto:${CONFIG.email}?subject=Demande de devis&body=${encodeURIComponent(text)}`;a.textContent=' Ouvrir dans ma messagerie';result.append(a)}
+  if(CONFIG.whatsapp){const a=document.createElement('a');a.href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;a.target='_blank';a.rel='noopener';a.textContent=' Ouvrir dans WhatsApp';result.append(a)}
+};
+
+// Nuage de points : réseau → entonnoir → onde d'appel → logo E
+const cv=document.getElementById('field'),cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const N=innerWidth<700?260:520;
+const rnd=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+const E=[[-.8,-1,1.6,.36],[-.8,-1,.42,2],[-.8,-.18,.95,.36],[-.8,.64,1.6,.36],[.3,-.18,.28,.36],[.7,-.14,.18,.28],[1,-.08,.1,.16]];
+const area=E.reduce((s,r)=>s+r[2]*r[3],0);
+function inE(i){let t=rnd(i+9)*area,r=E[0];for(r of E){t-=r[2]*r[3];if(t<=0)break}return[r[0]+rnd(i+21)*r[2],r[1]+rnd(i+33)*r[3]]}
+const P=Array.from({length:N},(_,i)=>{
+  const a=rnd(i),b=rnd(i+5000),c=rnd(i+9000);
+  const y=b*2-1,w=y<.25?1.15-(y+1)*.78:.17;
+  const x=a*2.4-1.2,env=Math.cos(x*1.25);
+  const s=[[(a-.5)*3,(b-.5)*2.6],[(c-.5)*2*w,y],[x,Math.sin(x*7+(i%3)*2.1)*.55*env+(c-.5)*.07],inE(i)];
+  return{s,x:s[0][0],y:s[0][1],hot:i%9===0,r:1+c*1.8,p:a*6.28};
+});
+let W,H,shape=0,mx=-999,my=-999,visible=true,raf=0;
+const scenes=[...document.querySelectorAll('.scene')];
+function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);wake()}
+function scroll(){let best=1e9;scenes.forEach(s=>{const r=s.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-innerHeight/2);if(d<best){best=d;shape=+s.dataset.shape}});wake()}
+function draw(t){
+  raf=0;cx.clearRect(0,0,W,H);
+  const wide=W>860,ox=wide?W*(shape?.72:.78):W/2,oy=wide?H/2:H*.33,k=Math.min(wide?W*.22:W*.38,H*(wide?.36:.25));
+  const spread=1;
+  for(const p of P){
+    let tx=ox+p.s[shape][0]*k*spread,ty=oy+p.s[shape][1]*k*spread;
+    if(!still){tx+=Math.cos(t/1600+p.p)*4;ty+=Math.sin(t/1900+p.p)*4;if(shape===2)ty+=Math.sin(t/380+p.s[2][0]*9)*9}
+    const dx=tx-mx,dy=ty-my,d=Math.hypot(dx,dy);
+    if(d<110){tx+=dx/(d||1)*(110-d)*.5;ty+=dy/(d||1)*(110-d)*.5}
+    if(p.X===undefined||still){p.X=tx;p.Y=ty}else{p.X+=(tx-p.X)*.065;p.Y+=(ty-p.Y)*.065}
+  }
+  cx.lineWidth=.6;cx.strokeStyle='rgba(190,198,220,.16)';cx.beginPath();
+  const reach=shape===0?70:24;
+  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=P[i],b=P[j],dx=a.X-b.X,dy=a.Y-b.Y;if(dx*dx+dy*dy<reach*reach){cx.moveTo(a.X,a.Y);cx.lineTo(b.X,b.Y)}}
+  cx.stroke();
+  for(const p of P){cx.fillStyle=p.hot||shape===3&&p.s[3][0]>.25?'#d98f45':'#c6cde0';cx.beginPath();cx.arc(p.X,p.Y,p.r,0,7);cx.fill()}
+  if(!still&&visible&&!document.hidden)raf=requestAnimationFrame(draw);
+}
+function wake(){if(!raf&&W)raf=requestAnimationFrame(draw)}
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;wake()}).observe(document.getElementById('stage'));
+addEventListener('scroll',scroll,{passive:true});addEventListener('resize',size);
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+document.addEventListener('visibilitychange',wake);
+size();scroll();
+
+// Intro vidéo puis plongée dans le site
+const intro=document.getElementById('intro'),film=document.getElementById('film'),play=document.getElementById('play'),sound=document.getElementById('sound');
+let timer,last;
+const others=[...document.body.children].filter(el=>el!==intro&&el.tagName!=='SCRIPT');
+function lock(on){document.body.classList.toggle('locked',on);others.forEach(el=>el.inert=on)}
+function start(){clearTimeout(timer);intro.hidden=false;intro.classList.remove('dive');lock(true);scrollTo({top:0,behavior:'instant'});film.currentTime=0;play.hidden=!still;if(!still)film.play().catch(()=>play.hidden=false)}
+function dive(){
+  if(intro.classList.contains('dive')||intro.hidden)return;
+  intro.classList.add('dive');lock(false);film.pause();
+  // le réseau de points s'ouvre depuis le centre
+  if(!still)for(const p of P){p.X=W/2;p.Y=H/2}
+  wake();timer=setTimeout(()=>intro.hidden=true,still?0:1200);
+}
+film.onended=dive;film.onclick=dive;film.onerror=dive;
+film.onplay=()=>play.hidden=true;
+film.ontimeupdate=()=>document.getElementById('progress').style.width=film.currentTime/film.duration*100+'%';
+play.onclick=()=>film.play();
+sound.onclick=()=>{film.muted=!film.muted;sound.textContent=film.muted?'Activer le son':'Couper le son';sound.setAttribute('aria-pressed',!film.muted);if(!film.muted)film.play()};
+document.getElementById('enter').onclick=dive;
+document.getElementById('replay').onclick=start;
+intro.addEventListener('wheel',e=>{if(e.deltaY>0)dive()},{passive:true});
+intro.addEventListener('touchstart',e=>last=e.touches[0].clientY,{passive:true});
+intro.addEventListener('touchend',e=>{if(last-e.changedTouches[0].clientY>50)dive()},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape')dive()});
+if(location.hash&&location.hash!=='#top')intro.hidden=true;else start();
+</script>
+</body>
+</html>
