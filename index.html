@@ -80,6 +80,7 @@ header .btn{padding:8px 18px;font-size:.92rem}
 .scene h2 b{display:block;font-size:1rem;color:var(--amber);letter-spacing:0;margin-bottom:10px}
 @media(max-width:860px){.scene{align-items:flex-end;padding-bottom:7vh}.scene>.wrap>div{background:linear-gradient(transparent,rgba(20,29,51,.88) 20%);padding-top:30px}}
 </style>
+<video id="bgv" src="bg.mp4" poster="bg-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div id="bgs"></div>
 <canvas id="world" aria-hidden="true"></canvas>
 <div id="stage">
  <section class="scene" id="top" data-s="0"><div class="wrap"><div>
@@ -444,6 +445,36 @@ footer{background:rgba(15,23,41,.92)}
 .mo .form-grid input:focus,.mo .form-grid select:focus,.mo .form-grid textarea:focus{outline:none;border-color:#e3a766;box-shadow:0 0 0 3px rgba(227,167,102,.35),0 0 26px rgba(227,167,102,.4)}
 .mo #devis .btn:not(.ghost){animation:cta 2.8s ease-in-out infinite}
 @keyframes cta{0%,100%{box-shadow:0 6px 0 #7a4a1f,0 0 0 0 rgba(240,176,104,.5)}50%{box-shadow:0 6px 0 #7a4a1f,0 0 0 16px rgba(240,176,104,0)}}
+/* ===== Thème espace sombre : fond vidéo, lueurs bleu pâle, lignes fines ===== */
+:root{--deep:#05070b;--navy:#0b111d}
+html,body.no3d{background:#05070b}
+#bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.7;pointer-events:none}
+#bgs{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(110% 90% at 0% 62%,rgba(5,7,11,.72),rgba(5,7,11,0) 62%),linear-gradient(180deg,rgba(5,7,11,.5),rgba(5,7,11,0) 18%,rgba(5,7,11,0) 82%,rgba(5,7,11,.55))}
+#intro{background:#05070b}
+header{background:rgba(5,7,11,.58);border-bottom:1px solid rgba(190,215,235,.14)}
+footer{background:rgba(5,7,11,.88)}
+.tabs,#panel,.calls,.cc>div:last-child,.about>div,.values,.more>div,.form-grid>div{background:rgba(8,12,20,.66);border:1px solid rgba(190,215,235,.16);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 30px 60px -24px rgba(0,0,0,.8)}
+#panel{border-top:1px solid rgba(190,215,235,.16);box-shadow:inset 0 3px 0 #b87333,0 30px 60px -24px rgba(0,0,0,.8)}
+.values li{border-color:rgba(190,215,235,.14)}
+.scene p,.about p,.cc p,.more p,#devis p{text-shadow:0 1px 14px rgba(0,0,0,.9)}
+.mo .scene h1,.mo .scene h2{filter:drop-shadow(0 0 24px rgba(160,205,255,.2)) drop-shadow(0 8px 20px rgba(0,0,0,.75))}
+#bar{background:linear-gradient(90deg,#7fb8ff,#eaf6ff)}
+#dots button{border-color:rgba(214,234,255,.55)}
+#dots button[aria-current=true]{background:#d4ecff;border-color:#d4ecff;box-shadow:0 0 12px rgba(160,205,255,.8)}
+.mq{background:rgba(5,7,11,.45);border-color:rgba(190,215,235,.16)}
+.mq-t span{-webkit-text-stroke-color:rgba(214,234,255,.5)}
+.mq-t span:nth-child(3n+1){color:#dbeeff}
+.orb{background:radial-gradient(circle,rgba(190,225,255,.34) 0%,rgba(130,180,240,.14) 32%,rgba(90,140,220,0) 68%)}
+.core{background:#f2faff;box-shadow:0 0 10px 3px #d4ecff,0 0 32px 10px rgba(150,200,255,.65),0 0 80px 26px rgba(110,160,235,.25)}
+.mo .rv::before{background:radial-gradient(380px circle at var(--sx,50%) var(--sy,50%),rgba(190,225,255,.15),transparent 62%)}
+.mo .rv.in:hover{border-color:rgba(190,225,255,.5);box-shadow:0 30px 60px -24px rgba(0,0,0,.8),0 0 40px -8px rgba(150,200,255,.4)}
+.mo .form-grid input:focus,.mo .form-grid select:focus,.mo .form-grid textarea:focus{border-color:#7fb8ff;box-shadow:0 0 0 3px rgba(127,184,255,.3),0 0 26px rgba(127,184,255,.35)}
+/* coins de repère, comme les lignes de circuit de la vidéo */
+.mo .rv::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:.85;
+  background:linear-gradient(#cfe6ff,#cfe6ff) 0 0/16px 1px no-repeat,linear-gradient(#cfe6ff,#cfe6ff) 0 0/1px 16px no-repeat,
+  linear-gradient(#cfe6ff,#cfe6ff) 100% 100%/16px 1px no-repeat,linear-gradient(#cfe6ff,#cfe6ff) 100% 100%/1px 16px no-repeat}
+@media(prefers-reduced-motion:reduce){#bgv{display:none}body{background:#05070b url(bg-poster.jpg) center/cover fixed}}
+@media(max-width:860px){.scene>.wrap>div{background:linear-gradient(transparent,rgba(5,7,11,.8) 26%,rgba(5,7,11,.8) 86%,transparent)}}
 </style>
 <script>
 if(window.THREE){
@@ -454,7 +485,7 @@ let ren;
 try{ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.remove();document.body.classList.add('no3d');return}
 ren.setPixelRatio(Math.min(devicePixelRatio||1,1.75));
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x141d33,20,48);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x05070b,20,48);
 const cam=new THREE.PerspectiveCamera(45,1,.1,200);
 scene.add(new THREE.HemisphereLight(0xfaf6ee,0x1e2a45,.7));
 const sun=new THREE.DirectionalLight(0xffffff,.45);sun.position.set(5,8,10);scene.add(sun);
@@ -501,12 +532,12 @@ station(g=>{const ring=new THREE.Group(),L=new THREE.TextureLoader(),PN=[],n=['1
 addEventListener('svc',e=>{const i=e.detail;if(i===null)return;let a=-i/5*Math.PI*2;while(a-goal>Math.PI)a-=Math.PI*2;while(a-goal<-Math.PI)a+=Math.PI*2;goal=a;wake()});
 sprite('s-bubbles.webp');sprite('s-globe.webp');sprite('s-envelope.webp');
 
-const halo=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(227,167,102,.55)');g.addColorStop(.4,'rgba(184,115,51,.18)');g.addColorStop(1,'rgba(184,115,51,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+const halo=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(190,225,255,.5)');g.addColorStop(.4,'rgba(120,170,235,.16)');g.addColorStop(1,'rgba(100,150,230,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
 ST.forEach(g=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:halo,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.5}));s.scale.set(18,18,1);s.position.z=-5;g.add(s)});
 const GAP=40,dust=cloud(1400,i=>[(rnd(i)-.5)*46,(rnd(i+2000)-.5)*30,16-rnd(i+4000)*(ST.length*GAP+20)],0xc6cde0,.07);scene.add(dust);
 const sp=new Float32Array(240*6);for(let i=0;i<240;i++){const a=rnd(i)*Math.PI*2,r=3+rnd(i+500)*13,z=-4-rnd(i+900)*34,x=Math.cos(a)*r,y=Math.sin(a)*r*.7;sp.set([x,y,z,x,y,z-1],i*6)}
 const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
-const streaks=new THREE.LineSegments(sg,new THREE.LineBasicMaterial({color:0xe3a766,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));streaks.frustumCulled=false;scene.add(streaks);
+const streaks=new THREE.LineSegments(sg,new THREE.LineBasicMaterial({color:0xbfe0ff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));streaks.frustumCulled=false;scene.add(streaks);
 let prev=0,sv=0,lastN=-1;
 const anchors=[...document.querySelectorAll('[data-s]')];
 let W=0,H=0,S=0,cur=0,raf=0,mx=0,my=0,dy=0;
@@ -551,6 +582,7 @@ document.querySelectorAll('.tilt').forEach(el=>{
 
 }else{document.body.classList.add('no3d')}
 </script>
+<script>(()=>{const v=document.getElementById("bgv");if(!v)return;if(matchMedia("(prefers-reduced-motion:reduce)").matches){v.pause();v.removeAttribute("autoplay")}else if(v.play)v.play().catch(()=>{})})();</script>
 <script>
 (()=>{
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -598,7 +630,7 @@ if(fine){
   root.classList.add('lum');
   const orb=mk('div','orb'),core=mk('div','core'),cv=mk('canvas','trail');document.body.append(cv,orb,core);
   const cx=cv.getContext('2d');const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};fit();addEventListener('resize',fit);
-  const sp=document.createElement('canvas');sp.width=sp.height=64;{const g=sp.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,240,210,1)');r.addColorStop(.35,'rgba(255,190,110,.55)');r.addColorStop(1,'rgba(227,150,70,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}
+  const sp=document.createElement('canvas');sp.width=sp.height=64;{const g=sp.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(240,250,255,1)');r.addColorStop(.35,'rgba(170,215,255,.55)');r.addColorStop(1,'rgba(120,170,240,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}
   let x=innerWidth/2,y=innerHeight/2,ox=x,oy=y,px=x,py=y,last=0,P=[],run=false;
   const spawn=(X,Y,n,sp0)=>{for(let i=0;i<n&&P.length<90;i++){const a=Math.random()*6.283,v=Math.random()*sp0;P.push({x:X+(Math.random()-.5)*6,y:Y+(Math.random()-.5)*6,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.15,s:10+Math.random()*22,l:1})}};
   function f(t){
