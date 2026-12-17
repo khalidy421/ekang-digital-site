@@ -28,7 +28,7 @@ a{color:inherit}
 <style>
 #intro{position:fixed;inset:0;z-index:50;background:#141d33;transform-origin:50% 27%;transition:transform 1.15s cubic-bezier(.7,0,.84,0),opacity .45s ease-in .7s}
 #intro video{width:100%;height:100%;object-fit:contain;display:block;cursor:pointer}
-@media(min-aspect-ratio:16/10) and (max-aspect-ratio:19/10){#intro video{object-fit:cover}}
+
 #intro.dive{transform:scale(7);opacity:0;pointer-events:none}
 .introbar{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 12px}
 .introbar button{font:700 .92rem Figtree,sans-serif;border-radius:99px;padding:10px 20px;cursor:pointer;border:1.5px solid #e3a766;background:rgba(20,29,51,.85);color:#faf6ee}
@@ -61,7 +61,7 @@ header .btn{padding:8px 18px;font-size:.92rem}
    <span>EKANG<small>DIGITAL</small></span>
   </a>
   <nav id="nav" aria-label="Navigation principale">
-   <a href="#parcours">Notre méthode</a><a href="#services">Services</a><a href="#callcenter">Call center</a><a href="#apropos">À propos</a><a href="#contact">Contact</a>
+   <a href="#parcours">Notre méthode</a><a href="#services">Services</a><a href="#apropos">À propos</a><a href="#contact">Contact</a>
   </nav>
   <a class="btn" href="#devis">Demander un devis</a>
   <button id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -134,42 +134,14 @@ header .btn{padding:8px 18px;font-size:.92rem}
 </section>
 
 <style>
-#callcenter{background:var(--navy);padding:104px 0;position:relative;z-index:2}
-.cc{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:40px}
-.calls details{border-bottom:1px solid rgba(250,246,238,.2)}
-.calls summary{cursor:pointer;padding:18px 0;font:500 1.15rem Sora,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
-.calls summary::after{content:"+";color:var(--amber)}
-.calls details[open] summary::after{content:"−"}
-.calls details p{padding-bottom:18px;color:#cfd4e0}
-.wave{display:flex;align-items:center;gap:5px;height:90px;margin-bottom:26px}
-.wave i{flex:1;background:var(--copper);border-radius:9px;height:20%;animation:w 1.4s ease-in-out infinite alternate}
-.wave:not(.on) i{animation-play-state:paused}
-@keyframes w{to{height:100%}}
+.faq details{border-bottom:1px solid rgba(250,246,238,.2)}
+.faq summary{cursor:pointer;padding:18px 0;font:500 1.15rem Sora,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--amber)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding-bottom:18px;color:#cfd4e0}
+.faq{margin:22px 0 4px}
 .rule{border-left:4px solid var(--amber);padding-left:18px;margin:22px 0 26px;color:#e6e8ef}
-@media(max-width:820px){.cc{grid-template-columns:1fr;gap:34px}}
 </style>
-<section id="callcenter">
- <div class="wrap">
-  <h2>Call center : une vraie voix au bout du fil</h2>
-  <p>Vos clients appellent pendant que vous travaillez. Nous prenons le relais à distance, avec un script validé par vous et un compte rendu de chaque échange.</p>
-  <div class="win" data-s="5" aria-hidden="true"></div>
-  <div class="cc">
-   <div class="calls">
-    <details open><summary>Réception d'appels</summary><p>Accueil au nom de votre entreprise, réponses aux questions courantes, transfert ou message transmis à votre équipe.</p></details>
-    <details><summary>Prise de rendez-vous</summary><p>Inscription dans votre agenda, confirmation et rappel avant le rendez-vous pour limiter les oublis.</p></details>
-    <details><summary>Qualification et relance de prospects</summary><p>Rappel des personnes qui ont demandé à l'être : besoin, budget, calendrier et décideur, puis suivi des devis envoyés.</p></details>
-    <details><summary>Suivi client</summary><p>Assistance après la vente, suivi des commandes et des réclamations, avec remontée des cas sensibles.</p></details>
-    <details><summary>Enquêtes de satisfaction</summary><p>Appels courts auprès de vos clients et synthèse de ce qu'il faut corriger en priorité.</p></details>
-   </div>
-   <div>
-    <div class="wave" id="wave" aria-hidden="true"></div>
-    <h3>Des appels attendus, pas subis</h3>
-    <p class="rule">Nous n'appelons pas de particuliers à des fins commerciales sans leur accord préalable, sauf lorsque la loi le permet, par exemple pour un contrat en cours.</p>
-    <a class="btn" href="#devis" data-need="Call center">Demander un devis call center</a>
-   </div>
-  </div>
- </div>
-</section>
 
 <style>
 .about{display:grid;grid-template-columns:1fr 1fr;gap:60px}
@@ -182,7 +154,7 @@ header .btn{padding:8px 18px;font-size:.92rem}
 </style>
 <section class="light" id="apropos">
  <div class="wrap">
-  <div class="win" data-s="6" aria-hidden="true"></div>
+  <div class="win" data-s="5" aria-hidden="true"></div>
   <div class="about">
    <div>
     <h2>Une agence 100 % digitale</h2>
@@ -218,7 +190,7 @@ input,select,textarea{font:400 1rem Figtree,sans-serif;padding:11px 12px;border:
 @media(max-width:560px){form{grid-template-columns:1fr;padding:20px}label{grid-column:1/-1}}
 </style>
 <section id="devis">
- <div class="wrap"><div class="win" data-s="7" aria-hidden="true"></div>
+ <div class="wrap"><div class="win" data-s="6" aria-hidden="true"></div>
   </div>
  <div class="wrap form-grid">
   <div>
@@ -266,13 +238,33 @@ footer details p{color:#b9bfce;padding:6px 0}
  </div>
 </footer>
 
+<style id="touch">
+/* Toucher : tout ce qui se touche change de couleur, partout sur le site */
+html{-webkit-tap-highlight-color:rgba(127,184,255,.28)}
+::selection{background:rgba(127,184,255,.35);color:#fff}
+a,button,summary,input,select,textarea,label,.rv,.tabs button{transition:color .25s,background-color .25s,border-color .25s,box-shadow .3s}
+input:hover,select:hover,textarea:hover{border-color:#7fb8ff;background-color:#f1f7ff}
+input:focus,select:focus,textarea:focus,.mo .form-grid input:focus,.mo .form-grid select:focus,.mo .form-grid textarea:focus{outline:none;border-color:#4a9bff;background-color:#e8f2ff;box-shadow:0 0 0 3px rgba(127,184,255,.4),0 0 26px rgba(127,184,255,.35)}
+label:hover,label:focus-within,label:has(input:focus,select:focus,textarea:focus){color:#2b6cc4}
+input[type=checkbox]{accent-color:#4a9bff}
+.btn:hover,.btn:active,.btn:focus-visible{background:#e3a766;color:#1b1208}
+.btn.ghost:hover,.btn.ghost:active,.btn.ghost:focus-visible{background:rgba(127,184,255,.16);color:#eaf6ff;box-shadow:inset 0 0 0 1.5px #7fb8ff}
+.introbar button:hover,.introbar button:active,#replay:hover{background:#e3a766;color:#1b1208;border-color:#e3a766}
+nav a:hover,nav a:active,nav a:focus-visible,.more a:hover,footer a:hover{color:#bfe0ff}
+.tabs button:hover:not([aria-selected=true]),.tabs button:active:not([aria-selected=true]),.tabs button:focus-visible{background:rgba(127,184,255,.16);color:#eaf6ff}
+summary:hover,summary:active,summary:focus-visible,.faq details[open] summary{color:#bfe0ff}
+.faq details:hover{border-color:rgba(160,205,255,.55)}
+.mo .rv.in:hover,.mo .rv.in:active,.mo .rv.in:focus-within{background:rgba(12,22,42,.8);border-color:rgba(160,205,255,.6)}
+.values li:hover,.values li:active{color:#eaf6ff}
+#dots button:hover{border-color:#bfe0ff;background:rgba(127,184,255,.25)}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // À RENSEIGNER avant la mise en ligne
 const CONFIG={email:"",whatsapp:"",endpoint:""}; // whatsapp : chiffres seuls avec indicatif ; endpoint : URL qui reçoit le formulaire (ex. Formspree)
 
 const SERVICES=[
-["Call center","Nouveau","Réception, rendez-vous, relances et suivi client à distance, avec script et compte rendu.",["Réception d'appels","Prise de rendez-vous","Relance de prospects","Suivi et satisfaction client"],"Sur devis, selon le volume d'appels et les horaires"],
+["Call center","Nouveau","Vos clients appellent pendant que vous travaillez. Nous prenons le relais à distance, avec un script validé par vous et un compte rendu de chaque échange.",["Réception d'appels","Prise de rendez-vous","Relance de prospects","Suivi et satisfaction client"],"Sur devis, selon le volume d'appels et les horaires"],
 ["Stratégie marketing","","Savoir à qui vendre, avec quel message et par quel canal.",["Diagnostic","Positionnement","Plan marketing","Audit et feuille de route"],"Audit disponible au lancement"],
 ["Réseaux sociaux","","Publier avec régularité et répondre à votre communauté.",["Stratégie éditoriale","Calendrier et publications","Modération","Bilan"],"Calendrier au lancement, gestion régulière ensuite"],
 ["Contenu audiovisuel","","Des images et des vidéos qui montrent ce que vous faites.",["Scripts","Vidéos courtes et montage","Photos","Voix off"],"Visuels au lancement, le reste selon le projet"],
@@ -284,12 +276,14 @@ const SERVICES=[
 ["IA et automatisation","","Réduire les tâches répétitives, étape par étape.",["Workflows","Assistants IA","Automatisations simples","Documentation"],"Développement futur pour les solutions avancées"],
 ["Formation et conseil","","Vous rendre plus autonome.",["Ateliers","Modules et exercices","Plan d'action","Suivi opérationnel"],"Ouverture progressive"]];
 
+const CC=[["Réception d'appels","Accueil au nom de votre entreprise, réponses aux questions courantes, transfert ou message transmis à votre équipe."],["Prise de rendez-vous","Inscription dans votre agenda, confirmation et rappel avant le rendez-vous pour limiter les oublis."],["Qualification et relance de prospects","Rappel des personnes qui ont demandé à l'être : besoin, budget, calendrier et décideur, puis suivi des devis envoyés."],["Suivi client","Assistance après la vente, suivi des commandes et des réclamations, avec remontée des cas sensibles."],["Enquêtes de satisfaction","Appels courts auprès de vos clients et synthèse de ce qu'il faut corriger en priorité."]];
+const CCRULE="Nous n'appelons pas de particuliers à des fins commerciales sans leur accord préalable, sauf lorsque la loi le permet, par exemple pour un contrat en cours.";
 const tabs=document.querySelector('.tabs'),panel=document.getElementById('panel'),need=document.getElementById('need');
 function show(i){
   const [n,,d,l,w]=SERVICES[i];
   [...tabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});
   dispatchEvent(new CustomEvent('svc',{detail:{0:3,1:4,2:0,3:1,4:1,5:2,6:0,7:4}[i]??null}));
-  panel.innerHTML=`<h3>${n}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="when">${w}</p><a class="btn" href="#devis">Demander un devis</a>`;
+  panel.innerHTML=`<h3>${n}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="when">${w}</p>${i===0?`<div class="faq">${CC.map(([q,a],k)=>`<details${k?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div><p class="rule">${CCRULE}</p>`:''}<a class="btn" href="#devis">Demander un devis${i===0?' call center':''}</a>`;
   panel.querySelector('a').onclick=()=>need.value=n;
 }
 SERVICES.forEach(([n,t],i)=>{
@@ -305,9 +299,7 @@ const nav=document.getElementById('nav'),burger=document.getElementById('burger'
 burger.onclick=()=>burger.setAttribute('aria-expanded',nav.classList.toggle('open'));
 nav.onclick=()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded','false')};
 
-const wave=document.getElementById('wave');
-for(let i=0;i<34;i++){const b=document.createElement('i');b.style.animationDelay=-(i*.17%1.4)+'s';b.style.animationDuration=(.8+(i*7%9)/10)+'s';wave.append(b)}
-new IntersectionObserver(([e])=>wave.classList.toggle('on',e.isIntersecting)).observe(wave);
+
 
 const coords=[];
 if(CONFIG.email)coords.push(`<a href="mailto:${CONFIG.email}">${CONFIG.email}</a>`);
@@ -368,10 +360,10 @@ body.no3d{background:#141d33}
 #world{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
 .win{height:64vh;min-height:340px}
 .no3d .win{display:none}
-.light,#callcenter,#devis{background:transparent;color:#faf6ee;padding:60px 0}
+.light,#devis{background:transparent;color:#faf6ee;padding:60px 0}
 #services{clip-path:none;margin-top:0}
 footer{background:rgba(15,23,41,.92)}
-.tabs,#panel,.calls,.cc>div:last-child,.about>div,.values,.more>div,.form-grid>div{background:rgba(24,34,60,.82);border:1px solid rgba(227,167,102,.25);border-radius:20px;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);backdrop-filter:blur(8px)}
+.tabs,#panel,.about>div,.values,.more>div,.form-grid>div{background:rgba(24,34,60,.82);border:1px solid rgba(227,167,102,.25);border-radius:20px;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);backdrop-filter:blur(8px)}
 .tabs button{color:#faf6ee;border-color:rgba(250,246,238,.12)}
 .tabs button[aria-selected=true]{background:#b87333;color:#fff}
 .tabs em{background:#faf6ee;color:#1e2a45}
@@ -413,18 +405,6 @@ footer{background:rgba(15,23,41,.92)}
 .mq-t span:nth-child(3n+1){color:#e3a766;-webkit-text-stroke:0}
 .mq-t span::after{content:"";display:inline-block;width:.16em;height:.16em;border-radius:50%;background:#b87333;margin-left:.5em;vertical-align:middle;-webkit-text-stroke:0}
 
-/* souris lumineuse */
-.lum,.lum *{cursor:none!important}
-.lum input,.lum textarea{cursor:text!important}
-.orb,.core,.trail{position:fixed;left:0;top:0;pointer-events:none}
-.trail{width:100%;height:100%;z-index:97;mix-blend-mode:screen}
-.orb{width:260px;height:260px;margin:-130px;border-radius:50%;z-index:98;opacity:0;mix-blend-mode:screen;
-  background:radial-gradient(circle,rgba(255,200,125,.42) 0%,rgba(227,167,102,.17) 32%,rgba(184,115,51,0) 68%);transition:opacity .4s,width .3s,height .3s,margin .3s}
-.orb.big{width:360px;height:360px;margin:-180px}
-.core{width:12px;height:12px;margin:-6px;border-radius:50%;z-index:100;opacity:0;background:#fff4de;
-  box-shadow:0 0 10px 3px #ffd79a,0 0 32px 10px rgba(240,176,104,.7),0 0 80px 26px rgba(227,150,70,.28);transition:opacity .3s,width .2s,height .2s,margin .2s}
-.core.big{width:20px;height:20px;margin:-10px}
-.orb.on,.core.on{opacity:1}.core.hid{opacity:0!important}
 /* cartes éclairées par la souris */
 .mo .rv,.mo .tilt{position:relative}
 .mo .rv::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
@@ -437,10 +417,10 @@ footer{background:rgba(15,23,41,.92)}
 .mo .tabs button:hover:not([aria-selected=true]){transform:translateX(7px);color:#e3a766}
 .mo #panel.swap>*,.mo #panel.swap li{animation:swapIn .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--k,0)*70ms)}
 @keyframes swapIn{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
-.mo .light h2::after,.mo #callcenter h2::after,.mo #devis h2::after{content:"";display:block;height:3px;width:96px;margin-top:14px;border-radius:3px;background:linear-gradient(90deg,#b87333,#e3a766);transform:scaleX(0);transform-origin:0 50%;transition:transform 1s .6s cubic-bezier(.16,1,.3,1)}
-.mo .light h2.in::after,.mo #callcenter h2.in::after,.mo #devis h2.in::after{transform:none}
-.mo .values li,.mo .calls>*{opacity:0;translate:-18px 0;transition:opacity .7s ease,translate .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(.4s + var(--k,0)*90ms)}
-.mo .values.in li,.mo .calls.in>*{opacity:1;translate:0 0}
+.mo .light h2::after,.mo #devis h2::after{content:"";display:block;height:3px;width:96px;margin-top:14px;border-radius:3px;background:linear-gradient(90deg,#b87333,#e3a766);transform:scaleX(0);transform-origin:0 50%;transition:transform 1s .6s cubic-bezier(.16,1,.3,1)}
+.mo .light h2.in::after,.mo #devis h2.in::after{transform:none}
+.mo .values li{opacity:0;translate:-18px 0;transition:opacity .7s ease,translate .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(.4s + var(--k,0)*90ms)}
+.mo .values.in li{opacity:1;translate:0 0}
 .mo .form-grid input,.mo .form-grid select,.mo .form-grid textarea{transition:box-shadow .25s,border-color .25s}
 .mo .form-grid input:focus,.mo .form-grid select:focus,.mo .form-grid textarea:focus{outline:none;border-color:#e3a766;box-shadow:0 0 0 3px rgba(227,167,102,.35),0 0 26px rgba(227,167,102,.4)}
 .mo #devis .btn:not(.ghost){animation:cta 2.8s ease-in-out infinite}
@@ -453,7 +433,7 @@ html,body.no3d{background:#05070b}
 #intro{background:#05070b}
 header{background:rgba(5,7,11,.58);border-bottom:1px solid rgba(190,215,235,.14)}
 footer{background:rgba(5,7,11,.88)}
-.tabs,#panel,.calls,.cc>div:last-child,.about>div,.values,.more>div,.form-grid>div{background:rgba(8,12,20,.66);border:1px solid rgba(190,215,235,.16);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 30px 60px -24px rgba(0,0,0,.8)}
+.tabs,#panel,.about>div,.values,.more>div,.form-grid>div{background:rgba(8,12,20,.66);border:1px solid rgba(190,215,235,.16);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 30px 60px -24px rgba(0,0,0,.8)}
 #panel{border-top:1px solid rgba(190,215,235,.16);box-shadow:inset 0 3px 0 #b87333,0 30px 60px -24px rgba(0,0,0,.8)}
 .values li{border-color:rgba(190,215,235,.14)}
 .scene p,.about p,.cc p,.more p,#devis p{text-shadow:0 1px 14px rgba(0,0,0,.9)}
@@ -464,8 +444,6 @@ footer{background:rgba(5,7,11,.88)}
 .mq{background:rgba(5,7,11,.45);border-color:rgba(190,215,235,.16)}
 .mq-t span{-webkit-text-stroke-color:rgba(214,234,255,.5)}
 .mq-t span:nth-child(3n+1){color:#dbeeff}
-.orb{background:radial-gradient(circle,rgba(190,225,255,.34) 0%,rgba(130,180,240,.14) 32%,rgba(90,140,220,0) 68%)}
-.core{background:#f2faff;box-shadow:0 0 10px 3px #d4ecff,0 0 32px 10px rgba(150,200,255,.65),0 0 80px 26px rgba(110,160,235,.25)}
 .mo .rv::before{background:radial-gradient(380px circle at var(--sx,50%) var(--sy,50%),rgba(190,225,255,.15),transparent 62%)}
 .mo .rv.in:hover{border-color:rgba(190,225,255,.5);box-shadow:0 30px 60px -24px rgba(0,0,0,.8),0 0 40px -8px rgba(150,200,255,.4)}
 .mo .form-grid input:focus,.mo .form-grid select:focus,.mo .form-grid textarea:focus{border-color:#7fb8ff;box-shadow:0 0 0 3px rgba(127,184,255,.3),0 0 26px rgba(127,184,255,.35)}
@@ -530,7 +508,7 @@ station(g=>{const ring=new THREE.Group(),L=new THREE.TextureLoader(),PN=[],n=['1
   return t=>{turn+=(goal-turn)*(still?1:.07);ring.rotation.y=turn+(still?0:Math.sin(t*.4)*.06);
     PN.forEach((q,i)=>{const f=Math.max(0,Math.cos(q.a+ring.rotation.y));f_=f*f;q.face.material.color.setScalar(.4+.6*f_);q.p.scale.setScalar(1+.12*f_);if(!still){q.p.position.y=Math.sin(t*1.1+i*1.3)*.2;q.p.rotation.x=Math.sin(t*.7+i)*.05}})}});
 addEventListener('svc',e=>{const i=e.detail;if(i===null)return;let a=-i/5*Math.PI*2;while(a-goal>Math.PI)a-=Math.PI*2;while(a-goal<-Math.PI)a+=Math.PI*2;goal=a;wake()});
-sprite('s-bubbles.webp');sprite('s-globe.webp');sprite('s-envelope.webp');
+sprite('s-globe.webp');sprite('s-envelope.webp');
 
 const halo=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(190,225,255,.5)');g.addColorStop(.4,'rgba(120,170,235,.16)');g.addColorStop(1,'rgba(100,150,230,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
 ST.forEach(g=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:halo,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.5}));s.scale.set(18,18,1);s.position.z=-5;g.add(s)});
@@ -586,7 +564,7 @@ document.querySelectorAll('.tilt').forEach(el=>{
 <script>
 (()=>{
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const root=document.documentElement,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const root=document.documentElement;
 const $=(s,r=document)=>[...r.querySelectorAll(s)],mk=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
 root.classList.add('mo');
 const intro=document.getElementById('intro'),gone=()=>!intro||intro.hidden||intro.classList.contains('dive');
@@ -601,10 +579,10 @@ const hero=document.getElementById('top');
 const io=new IntersectionObserver(es=>es.forEach(en=>{const t=en.target;t._vis=en.isIntersecting;
   if(en.isIntersecting){if(t===hero&&!gone())return;t.classList.add('in')}else t.classList.remove('in')}),{threshold:.35});
 $('.scene').forEach(s=>io.observe(s));
-$('.light h2,#callcenter h2,#devis h2').forEach(h=>io.observe(h));
+$('.light h2,#devis h2').forEach(h=>io.observe(h));
 if(intro)new MutationObserver(()=>{if(gone()){if(hero._vis)setTimeout(()=>hero.classList.add('in'),350)}else hero.classList.remove('in')}).observe(intro,{attributes:true,attributeFilter:['class','hidden']});
 // 2. cartes : révélation en fondu et rideau, une seule fois
-const cards=$('.tabs,#panel,.calls,.cc>div:last-child,.about>div,.values,.more>div,.form-grid>div');
+const cards=$('.tabs,#panel,.about>div,.values,.more>div,.form-grid>div');
 cards.forEach(c=>c.classList.add('rv'));
 const io2=new IntersectionObserver(es=>{let k=0;es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.style.transitionDelay=(k++*90)+'ms';t.classList.add('in');io2.unobserve(t)})},{threshold:.12});
 cards.forEach(c=>io2.observe(c));
@@ -613,7 +591,7 @@ const bar=mk('i');bar.id='bar';document.body.append(bar);
 let tk=0;const prog=()=>{tk=0;const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m>0?scrollY/m:0})`};
 addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(prog)},{passive:true});prog();
 // 4. repères de section
-const names=['Accueil','Attirer','Échanger','Convertir','Services','Call center',"L'agence",'Devis'];
+const names=['Accueil','Attirer','Échanger','Convertir','Services',"L'agence",'Devis'];
 const nav=mk('nav');nav.id='dots';nav.setAttribute('aria-label','Aller à une section');
 names.forEach((n,i)=>{const b=mk('button');b.type='button';b.setAttribute('aria-label',n);b.innerHTML=`<span>${n}</span>`;
   b.onclick=()=>{const e=document.querySelector(`[data-s="${i}"]`);if(!e)return;const r=e.getBoundingClientRect();scrollTo({top:scrollY+r.top+r.height/2-innerHeight/2,behavior:'smooth'})};nav.append(b)});
@@ -625,32 +603,11 @@ const mq=$('.mq-t')[0];
 if(mq){let x=0,last=scrollY,v=0,dir=1,on=true,h=0;new IntersectionObserver(es=>on=es[0].isIntersecting).observe(mq.parentNode);
   const f=()=>{requestAnimationFrame(f);if(!on)return;h=h||mq.scrollWidth/2;const d=scrollY-last;last=scrollY;v+=(d-v)*.1;if(Math.abs(v)>.5)dir=Math.sign(v);
     x-=dir*(1+Math.min(40,Math.abs(v))*.6);if(x<=-h)x+=h;if(x>0)x-=h;mq.style.transform=`translate3d(${x}px,0,0)`};f()}
-// 6. souris lumineuse : halo, cœur brillant, traînée d'étincelles, éclairage des cartes
-if(fine){
-  root.classList.add('lum');
-  const orb=mk('div','orb'),core=mk('div','core'),cv=mk('canvas','trail');document.body.append(cv,orb,core);
-  const cx=cv.getContext('2d');const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};fit();addEventListener('resize',fit);
-  const sp=document.createElement('canvas');sp.width=sp.height=64;{const g=sp.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(240,250,255,1)');r.addColorStop(.35,'rgba(170,215,255,.55)');r.addColorStop(1,'rgba(120,170,240,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}
-  let x=innerWidth/2,y=innerHeight/2,ox=x,oy=y,px=x,py=y,last=0,P=[],run=false;
-  const spawn=(X,Y,n,sp0)=>{for(let i=0;i<n&&P.length<90;i++){const a=Math.random()*6.283,v=Math.random()*sp0;P.push({x:X+(Math.random()-.5)*6,y:Y+(Math.random()-.5)*6,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.15,s:10+Math.random()*22,l:1})}};
-  function f(t){
-    ox+=(x-ox)*.14;oy+=(y-oy)*.14;orb.style.transform=`translate(${ox}px,${oy}px)`;
-    const d=Math.hypot(x-px,y-py);if(d>1)spawn(x,y,Math.min(4,1+(d/14|0)),.5);px=x;py=y;
-    cx.clearRect(0,0,cv.width,cv.height);cx.globalCompositeOperation='lighter';
-    P=P.filter(p=>(p.l-=.022)>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy*=.97;cx.globalAlpha=p.l*p.l*.9;const s=p.s*(.4+p.l*.6);cx.drawImage(sp,p.x-s/2,p.y-s/2,s,s)});
-    cx.globalAlpha=1;
-    if(t-last<1500||P.length)requestAnimationFrame(f);else run=false}
-  const wake=()=>{last=performance.now();if(!run){run=true;requestAnimationFrame(f)}};
-  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;orb.classList.add('on');core.classList.add('on');core.style.transform=`translate(${x}px,${y}px)`;
-    const T=e.target;core.classList.toggle('hid',!!T.closest('input,textarea'));
-    orb.classList.toggle('big',!!T.closest('a,button,.tilt,summary,select,[role=tab],.rv'));core.classList.toggle('big',!!T.closest('a,button,summary,select,[role=tab]'));
-    const c=T.closest('.rv');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--sx',(x-r.left)+'px');c.style.setProperty('--sy',(y-r.top)+'px')}wake()},{passive:true});
-  addEventListener('pointerdown',e=>{spawn(e.clientX,e.clientY,16,4.5);wake()});
-  document.addEventListener('pointerleave',()=>{orb.classList.remove('on');core.classList.remove('on')});
-  $('.btn,#replay').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*14+'px');b.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*10+'px')});
-    b.addEventListener('pointerleave',()=>{b.style.removeProperty('--mx');b.style.removeProperty('--my')})})}
+// 6. toucher : la zone touchée s'éclaire à la position du doigt ou de la souris (couleur en CSS)
+const lit=e=>{const c=e.target.closest&&e.target.closest('.rv');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--sx',(e.clientX-r.left)+'px');c.style.setProperty('--sy',(e.clientY-r.top)+'px')}};
+addEventListener('pointermove',lit,{passive:true});addEventListener('pointerdown',lit,{passive:true});
 // 7. autres sections vivantes
-$('.values li,.calls>*,.more>div>*').forEach((e,k)=>e.style.setProperty('--k',[...e.parentNode.children].indexOf(e)));
+$('.values li,.more>div>*').forEach((e,k)=>e.style.setProperty('--k',[...e.parentNode.children].indexOf(e)));
 const panel=document.getElementById('panel');
 if(panel){let tm;new MutationObserver(()=>{
   [...panel.children].forEach((c,k)=>c.style.setProperty('--k',k));$('li',panel).forEach((c,k)=>c.style.setProperty('--k',k+3));
